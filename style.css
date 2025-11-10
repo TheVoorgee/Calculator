@@ -1,0 +1,104 @@
+/* Warna khas Game Boy */
+:root {
+    --gb-bg: #9bbc0f;        /* Latar belakang display */
+    --gb-frame: #b8c49e;     /* Warna casing lebih terang */
+    --gb-btn-dark: #64754a;  /* Warna tombol gelap (operasi) */
+    --gb-btn-light: #83956e; /* Warna tombol angka */
+    --gb-text: #0f380f;      /* Warna teks/angka */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #383838; /* Latar belakang gelap */
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace; /* Font khas digital */
+}
+
+.calculator {
+    /* Casing Kalkulator */
+    border: 15px solid var(--gb-frame);
+    border-radius: 20px;
+    padding: 25px;
+    background-color: #d8e4c7; /* Warna casing utama */
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.4); /* Efek bayangan 3D */
+}
+
+.display {
+    width: 100%;
+    height: 70px;
+    background-color: var(--gb-bg); /* Warna layar hijau retro */
+    border: 5px solid var(--gb-text); /* Bingkai layar */
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: right;
+    padding: 10px;
+    font-size: 2.5em;
+    color: var(--gb-text);
+    box-sizing: border-box;
+    /* Efek teks glow/shadow khas layar lama */
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.2); 
+    font-weight: bold;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    font-size: 1.4em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--gb-text);
+    font-weight: bold;
+    /* Tombol angka dan dot */
+    background-color: var(--gb-btn-light); 
+    box-shadow: 0 4px 0 var(--gb-text); /* Memberi kedalaman 3D */
+    transition: all 0.05s ease;
+}
+
+button:active {
+    /* Efek tekan tombol */
+    box-shadow: 0 1px 0 var(--gb-text);
+    transform: translateY(3px); 
+}
+
+/* Tombol Operasi (+, -, x, /) */
+.operator {
+    background-color: var(--gb-btn-dark);
+    color: #ffffff;
+}
+
+.operator:active {
+    box-shadow: 0 1px 0 var(--gb-text);
+}
+
+/* Tombol AC */
+.clear {
+    grid-column: span 2; 
+    background-color: #e64a4a; /* Merah cerah */
+    color: white;
+    box-shadow: 0 4px 0 #993030;
+}
+
+.clear:active {
+    box-shadow: 0 1px 0 #993030;
+}
+
+/* Tombol Sama Dengan */
+.equal {
+    grid-column: span 2; 
+    background-color: #4CAF50; /* Hijau cerah */
+    color: white;
+    box-shadow: 0 4px 0 #2e7030;
+}
+
+.equal:active {
+    box-shadow: 0 1px 0 #2e7030;
+}
